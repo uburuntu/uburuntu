@@ -3,7 +3,7 @@ I’m a software engineer and tech lead in London. I design, build and run compl
 <p align="center">
 <a href="https://github.com/getmeridian/meridian"><picture><source media="(prefers-color-scheme: dark)" srcset="panels/meridian-dark.svg"><img src="panels/meridian-light.svg" width="415" alt="Meridian, a self-hosted VPN. When the direct path is blocked, traffic goes through a relay to your server."></picture></a>
 <a href="https://github.com/RattleSQL/RattleSQL"><picture><source media="(prefers-color-scheme: dark)" srcset="panels/rattlesql-dark.svg"><img src="panels/rattlesql-light.svg" width="415" alt="RattleSQL, a replacement for SQLite with proofs, in development. After a power cut, the old page is restored from the journal."></picture></a>
-<a href="https://github.com/uburuntu/derp"><picture><source media="(prefers-color-scheme: dark)" srcset="panels/derp-dark.svg"><img src="panels/derp-light.svg" width="415" alt="Derp, an AI agent for Telegram groups. It reads a message, searches the web, runs code and answers."></picture></a>
+<a href="https://github.com/uburuntu/derp"><picture><source media="(prefers-color-scheme: dark)" srcset="panels/derp-dark.svg"><img src="panels/derp-light.svg" width="415" alt="Derp, an AI agent for Telegram groups. It reads a message, searches the web, runs code and answers with a chart."></picture></a>
 <a href="https://github.com/uburuntu/FeedForge"><picture><source media="(prefers-color-scheme: dark)" srcset="panels/feedforge-dark.svg"><img src="panels/feedforge-light.svg" width="415" alt="FeedForge, a market data compiler. Raw Nasdaq bytes are validated and decoded into typed values."></picture></a>
 </p>
 
