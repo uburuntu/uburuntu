@@ -291,14 +291,54 @@ def exchequer(p):
     p.caption([("sell 10 shares", .4), ("match the same day", 1.9), ("then the next 30 days", 3.6), ("then the pool", 5.3), ("gain worked out", 7.4)])
 
 
+def becktype(p):
+    # Beck Signal's ss08 and Beck Wayline's ss06 and ss10: the characters stay, only their shapes change
+    def token(chars, x, y, cell, size, start, step, swap):
+        for i, ch in enumerate(chars):
+            end = swap(i)
+            p.add(f'<text class="{p.show(start + i * step, end or 9.8, fade=.06)}" x="{x + (i + .5) * cell:.4g}" y="{y}" text-anchor="middle" fill="{p.c["text"]}" style="font-size:{size}px">{ch.replace(">", "&gt;")}</text>')
+
+    x0, cw = 30, 20
+    for a, y0, h in ((8, 72, 56), (8.15, 150, 36)):
+        p.rect(x0 - 2, y0, 244, h, "none", p.show(a, 9.6, 0), 3, fill="acc", extra='fill-opacity=".2"')
+    p.path("M30 109H270M30 173.5H270", "line", extra='stroke-dasharray="1 6" opacity=".6"')
+    # [1254376589] becomes a sparkline
+    series = "1254376589"
+    swap = lambda i: 3.9 + i * .14
+    token(f"[{series}]", x0, 109, cw, 23, .4, .1, swap)
+    pts = [(x0 + (i + 1.5) * cw, 119 - 4.4 * int(d)) for i, d in enumerate(series)]
+    for side, cell in ((1, 0), (-1, 11)):
+        x = x0 + (cell + .5) * cw
+        p.path(f"M{x + 6 * side} 76h{-6 * side}v48h{6 * side}", "text", p.show(swap(cell)), 1.8)
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        p.path(f"M{a[0]:.4g} {a[1]:.4g}L{b[0]:.4g} {b[1]:.4g}", "acc", p.show(swap(i + 1), fade=.1), 2.6)
+    p.circle(*pts[-1], 4.5, "none", p.show(swap(10)), fill="acc")
+    # [Plan]-->[Ship] becomes a diagram
+    text, cw = "[Plan]-->[Ship]", 16
+    boxes, arrow = 6.2, 6.9
+    token(text, x0, 173.5, cw, 17, 1.8, .08, lambda i: boxes if text[i] in "[]" else arrow if text[i] in "->" else None)
+    for cell in (0, 9):
+        p.rect(x0 + cell * cw + 7, 155, 6 * cw - 14, 26, "acc", p.show(boxes), 9, 2)
+    p.path(f"M{x0 + 6 * cw} 168H{x0 + 9 * cw - 2}m-7-6l7 6-7 6", "acc", p.show(arrow), 2.2)
+    # Feature switches
+    for x, name, t in ((30, "ss08", 3.5), (134, "ss06 ss10", 5.8)):
+        p.rect(x, 210, 28, 16, rx=8)
+        p.rect(x, 210, 28, 16, "acc", p.show(t), 8, 1.4, "acc", p.TINT)
+        knob = p.key([(t, "transform:none"), (t + .25, "transform:translateX(12px)"), (9.6, "transform:translateX(12px)"), (9.8, "transform:none")], "transform:translateX(12px)")
+        p.circle(x + 8, 218, 4.5, "none", knob, fill="text")
+        p.text(name, x + 36, 222)
+    p.caption([("type plain text", .4), ("switch a feature on", 3.3), ("digits draw a chart", 4.1), ("labels draw a map", 5.8), ("still plain text", 8)])
+
+
 PANELS = {  # file: scene, title, tag
     "meridian": (meridian, "Meridian", "self-hosted VPN"),
     "rattlesql": (rattlesql, "RattleSQL", "SQLite with proofs, in development"),
     "derp": (derp, "Derp", "AI agent for Telegram groups"),
+    "throttler": (throttler, "throttler", "rate limits for asyncio"),
+    "becktype": (becktype, "Beck Type", "fonts that draw"),
     "feedforge": (feedforge, "FeedForge", "market data compiler"),
 }
 DRAFTS = {  # finished scenes that aren't on the profile; build them with --drafts
-    "throttler": (throttler, "throttler", "rate limits for asyncio"),
     "exchequer": (exchequer, "Exchequer", "UK capital gains tax"),
 }
 if __name__ == "__main__":
